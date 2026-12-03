@@ -117,15 +117,6 @@ make -f build/Makefile.windows
 3. Build → Build Solution
 4. Run `Release_wi\dynsim.exe`
 
-### Stopping a run
-
-This applies to simulators linked against a kit from RAMSES 3.86 or later (`ramses_tag` in the kit's `BUILDINFO.txt`). The Intel kit in `modules_wi/` is refreshed by hand and may lag behind.
-
-- **Ctrl-C or `SIGTERM`** ends the run cleanly: the time step in progress is completed, the output files are written and closed, and `dynsim` exits with status 0. A batch scheduler that sends `SIGTERM` before the wall-time limit therefore leaves usable results. A second signal ends the process at once, with status 128 plus the signal number.
-- **A line on standard input**, for a program that launches `dynsim` and wants to stop it: start it with `-t<command file> --stop-on-stdin`, wait for the line `RAMSES: stop listener active` on its output, and write the line `stop` to its standard input. End of input is not a stop request, so a job with an empty or closed standard input runs to its horizon.
-
-The simulator makes no file-system call per time step for any of this. Earlier versions looked for a file named `.kill_RAMSES` in the working directory at every step, which loaded the file server heavily on a cluster with a network home directory. That file is no longer read, and Ctrl-C no longer opens an interactive menu.
-
 ### Load your models in stepss
 
 ```python
