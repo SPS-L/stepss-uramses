@@ -79,7 +79,18 @@ during `check-deps` and refuses a compiler that cannot read the kit.
 `modules_wi/` (Intel, consumed by `build/msvs/URAMSES.sln`) is outside all of this and is
 still refreshed by hand.
 
-That matters for stopping a run. From the RAMSES release after 3.85 the engine is stopped by a line on its standard input or by a signal, and `simul_interrupt_mod.mod` is gone from all four kits because the module no longer exists. The Intel library in `modules_wi/` predates that change, and rebuilding it is not only a matter of running the old project: the engine now has one C file, `src/utils/stop_control.c`, which the Intel Fortran projects do not compile, so a C compile step has to be added first. Until it is rebuilt, a simulator linked against it still polls the working directory for `.kill_RAMSES` at every time step and still opens the Ctrl-C menu, and it does not answer the Stop button of the graphical interface.
+That matters for stopping a run. From the first RAMSES release after 3.85 the
+engine is stopped by a line on its standard input or by a signal, and the
+module `simul_interrupt_mod` no longer exists. The three gfortran kits lose its
+`.mod` file through the release sync, like every other kit change. In
+`modules_wi/` it was deleted by hand, and the Intel library there predates the
+change. Rebuilding that library is not only a matter of running the old
+project: the engine now has one C file, `src/utils/stop_control.c`, which the
+Intel Fortran projects do not compile, so a C compile step has to be added
+first. Until it is rebuilt, a simulator linked against `modules_wi/` still
+polls the working directory for `.kill_RAMSES` at every time step, still opens
+the Ctrl-C menu, and does not answer the Stop button of the graphical
+interface.
 
 The runner images in the sync workflow deliberately mirror those in
 stepss-ramses' `release.yml` — currently `ubuntu-24.04` (gfortran 13.3, `.mod`
