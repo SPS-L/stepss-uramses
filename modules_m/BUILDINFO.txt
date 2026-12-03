@@ -1,7 +1,7 @@
 kit_dir          modules_m
-ramses_tag       v3.85
-ramses_commit    ca393a83c8c7a861055841ac68c91b59cfc62235
-built_utc        2026-11-20T11:28:38Z
+ramses_tag       v3.86
+ramses_commit    527a756650c24a2e8371bb7181f0ae338c7b8c87
+built_utc        2026-12-03T10:06:43Z
 runner_image     macos-15 (arm64)
 compiler         GNU Fortran (Homebrew GCC 16.2.0) 16.2.0
 target           aarch64-apple-darwin24

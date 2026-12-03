@@ -1,7 +1,7 @@
 kit_dir          modules_l
-ramses_tag       v3.85
-ramses_commit    ca393a83c8c7a861055841ac68c91b59cfc62235
-built_utc        2026-11-20T11:28:26Z
+ramses_tag       v3.86
+ramses_commit    527a756650c24a2e8371bb7181f0ae338c7b8c87
+built_utc        2026-12-03T10:06:27Z
 runner_image     ubuntu-24.04
 compiler         GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 target           x86_64-linux-gnu
