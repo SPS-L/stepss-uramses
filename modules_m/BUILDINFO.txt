@@ -1,7 +1,7 @@
 kit_dir          modules_m
-ramses_tag       v3.87
-ramses_commit    e187a5ddd867c0363b59cfd556083a0c03d8921d
-built_utc        2026-12-06T19:24:08Z
+ramses_tag       v3.88
+ramses_commit    1639c49b4c55ebd66815d52bbed8a9c0efe30360
+built_utc        2026-12-14T18:22:12Z
 runner_image     macos-15 (arm64)
 compiler         GNU Fortran (Homebrew GCC 16.2.0) 16.2.0
 target           aarch64-apple-darwin24
@@ -9,5 +9,5 @@ mod_abi_version  16
 fflags           -O2 -cpp -fopenmp -fimplicit-none -ffree-line-length-none -ffree-form -W -g -fPIC -DDLL
 ldflags          -fopenmp
 blas             OpenBLAS 0.3.34
-runtime_floor    macOS 15.8.2 arm64; needs brew install gcc openblas
+runtime_floor    macOS 15.8.3 arm64; needs brew install gcc openblas
 consume_with     build/Makefile.macos
