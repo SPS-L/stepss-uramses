@@ -623,7 +623,7 @@ routers instead, as `VFAULT` is in `src/usr_inj_models.f90`.
 | [stepss documentation](https://stepss.sps-lab.org/python/) | Python interface that loads the compiled library |
 | [Intel oneAPI HPC Toolkit](https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit.html) | Windows/Intel compiler setup |
 
-For issues and questions, contact the Sustainable Power Systems Lab (SPS-L) at [info@sps-lab.org](mailto:info@sps-lab.org).
+For issues and questions, contact the Sustainable Power Systems Lab (SPS-L) at [stepss@sps-lab.org](mailto:stepss@sps-lab.org).
 
 ## License
 

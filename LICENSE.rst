@@ -63,8 +63,10 @@ distributed in this repository and carry their own separate terms.
 Authors
 -------
 
-  - Dr. Petros Aristidou (petros.aristidou@cut.ac.cy)
-  - Dr. Thierry Van Cutsem (thierry.h.van.cutsem@gmail.com)
+  - Dr. Petros Aristidou
+  - Dr. Thierry Van Cutsem
+
+Contact: stepss@sps-lab.org
 
 ----
 
