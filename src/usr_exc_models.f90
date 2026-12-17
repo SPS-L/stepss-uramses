@@ -112,3 +112,44 @@ subroutine assoc_exciter_ptr(modelname,exc_ptr)
    end select
 
 end subroutine assoc_exciter_ptr
+
+!> @brief Map a stabilizer or limiter model name to its procedure pointer
+!! @details The slot name in lower case and an underscore are prepended to the model name
+!!          (pss_, oel_, uel_ or scl_), and the result is resolved against the models compiled
+!!          into RAMSES. The pointer is left unchanged when the name is not found.
+!> @param[in]  slot       PSS, OEL, UEL or SCL
+!> @param[in]  modelname  Model name as written in the record
+!> @param[out] aux_ptr    On exit, points to the model subroutine
+subroutine assoc_excaux_ptr(slot,modelname,aux_ptr)
+
+   use MODELING
+
+   implicit none
+
+   character(len=3), intent(in):: slot
+   character(len=20), intent(in):: modelname
+   procedure(exciter), pointer, intent(inout) :: aux_ptr
+   character(len=24):: fullname
+   ! Declare your own stabilizer and limiter models here, for example
+   ! external :: pss_MYPSS
+
+   select case (slot)
+      case('PSS')
+         fullname='pss_'//modelname
+      case('OEL')
+         fullname='oel_'//modelname
+      case('UEL')
+         fullname='uel_'//modelname
+      case('SCL')
+         fullname='scl_'//modelname
+      case default
+         return
+   end select
+
+   select case (fullname)
+      ! case('pss_MYPSS')
+      !    aux_ptr=>pss_MYPSS
+      case default
+   end select
+
+end subroutine assoc_excaux_ptr
