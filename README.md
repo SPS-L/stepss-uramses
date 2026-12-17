@@ -410,8 +410,13 @@ prefix to the name when it is absent and then selects on the prefixed string,
 so `case('MYMODEL')` compiles but never matches. Your `.dat` file may write
 the name either way.
 
-`exc_ENTSOE_lim` in `src/usr_exc_models.f90` is a worked example: it is a
+`inj_AIR_COND1_mod` in `src/usr_inj_models.f90` is a worked example: it is a
 model from `custom_models/`, registered next to the pre-compiled ones.
+
+A stabilizer or limiter model goes in `assoc_excaux_ptr`, the second routine
+of `src/usr_exc_models.f90`. Its subroutine name carries the slot as a prefix
+(`pss_`, `oel_`, `uel_` or `scl_`), and a `SYNC_MACH` record reaches it with
+the slot keyword and the bare name, as in `PSS MYPSS ...` for `pss_MYPSS`.
 
 **Important**: The `modelname` in the `case` statement must match exactly the name used in your simulation case files.
 
@@ -505,7 +510,6 @@ dynsim.exe
 ## Examples
 
 The `custom_models/` directory contains example models:
-- `exc_ENTSOE_lim.f90`: ENTSO-E exciter model with limiters
 - `inj_AIR_COND1_mod.f90`: Air conditioning load model
 
 Models already provided by the pre-compiled RAMSES library must not be

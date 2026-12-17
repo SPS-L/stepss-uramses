@@ -142,8 +142,14 @@ Notes when editing:
   prepending `exc_`/`inj_`/`tor_`/`twop_`/`dctl_` when absent, then select on
   that, so the label is `case('inj_vfd_load')`.
 - Register models from `custom_models/` alongside the pre-compiled ones, as
-  `exc_ENTSOE_lim` is in `usr_exc_models.f90`. Do not register a model the kit
+  `inj_AIR_COND1_mod` is in `usr_inj_models.f90`. Do not register a model the kit
   already exports, or the link fails on a duplicate symbol.
+- `assoc_excaux_ptr`, the second routine of `usr_exc_models.f90`, resolves the
+  stabilizer and limiter slots and shadows its library copy the same way, so
+  it must list every `pss_`, `oel_`, `uel_` and `scl_` model the kit exports.
+  From RAMSES 3.89 the kit has no ST1A, AC1A, SEXS, kundur or ENTSOE_simp
+  exciter and no THERMAL_GENERIC1 or HYDRO_GENERIC1 governor; a router naming
+  one fails to link against that kit.
 - These routers carry a deliberately narrower model list than the RAMSES
   originals. Re-copying those files wholesale reintroduces entries that were
   removed on purpose; diff before replacing.

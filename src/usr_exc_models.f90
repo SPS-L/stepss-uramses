@@ -2,8 +2,8 @@
 !> @brief Dispatch table mapping excitation controller model names to procedure pointers
 !! @details Contains the assoc_exciter_ptr subroutine, which resolves a model-name
 !!          string to the corresponding exciter procedure pointer through a
-!!          select-case block covering all excitation controllers compiled into
-!!          RAMSES (e.g. ST1A, SEXS, AC1A, AC4A, EXPIC1, and generic IEEE models).
+!!          select-case block covering the IEEE Std 421.5-2016 excitation systems
+!!          compiled into RAMSES (DC1C to DC4C with DC3A, AC1C to AC11C, ST1C to ST10C).
 !!          The prefix "exc_" is automatically prepended to the model name if not
 !!          already present.
 
@@ -23,18 +23,23 @@ subroutine assoc_exciter_ptr(modelname,exc_ptr)
    character(len=20), intent(inout):: modelname    !< model name; "exc_" prefix added if absent
    character(len=24):: modelname4                  !< internal name with guaranteed "exc_" prefix
    procedure(exciter), pointer, intent(inout) :: exc_ptr  !< procedure pointer set to the matched exciter
-   external :: exc_KUNDUR, exc_GENERIC
-   external :: exc_ENTSOE_simp, exc_ST1A, exc_AC1A, exc_AC4A, exc_IEEET5
-   external :: exc_ST1A_IEEEST, exc_ST1A_PSS4B, exc_ST1A_PSS2B
-   external :: exc_EXPIC1_PSS2B, exc_SEXS, exc_SEXS_IEEEST
-   external :: exc_AC1A_MAXEX2, exc_AC1A_RETRO, exc_AC1A_RETRO_PSS4B
-   external :: exc_AC8B, exc_AC8B_PSS3B_lim, exc_DC3A, exc_EXPIC1
-   external :: exc_EXPIC1_PSS2B_MAXEX2, exc_SEXS_STAB3_lim
-   external :: exc_ST1A_IEEEST_MAXEX2, exc_ST1A_lim, exc_ST1A_PSS2B_MAXEX2
-   external :: exc_ST1A_PSS3B, exc_ST1A_PSS4B_MAXEX2, exc_ST2A
+   external :: exc_DC3A
+   external :: exc_ST1C, exc_AC1C, exc_AC4C, exc_AC8C, exc_ST2C
+   external :: exc_DC1C, exc_DC2C, exc_DC4C, exc_AC2C, exc_AC3C, exc_AC5C, exc_AC6C
+   external :: exc_AC7C
+   external :: exc_AC9C
+   external :: exc_AC10C
+   external :: exc_AC11C
+   external :: exc_ST3C
+   external :: exc_ST4C
+   external :: exc_ST5C
+   external :: exc_ST6C
+   external :: exc_ST7C
+   external :: exc_ST8C
+   external :: exc_ST9C
+   external :: exc_ST10C
    ! Models built from custom_models/ in this repository. Declare your own
    ! here alongside the pre-compiled ones above.
-   external :: exc_ENTSOE_lim
    !<<STEPSS-GUI:EXTERNALS>>
 
    if(modelname(1:4)=='exc_')then
@@ -45,70 +50,64 @@ subroutine assoc_exciter_ptr(modelname,exc_ptr)
 
 
    select case (modelname4)
-      case('exc_kundur')
-         exc_ptr=>exc_KUNDUR
-      case('exc_ENTSOE_simp')
-         exc_ptr=>exc_ENTSOE_simp
-      case('exc_ST1A')
-         exc_ptr=>exc_ST1A
-      case('exc_SEXS')
-         exc_ptr=>exc_SEXS
-      case('exc_SEXS_IEEEST')
-         exc_ptr=>exc_SEXS_IEEEST
-      case('exc_GENERIC')
-         exc_ptr=>exc_GENERIC
-      case('exc_AC1A')
-         exc_ptr=>exc_AC1A
-      case('exc_AC4A')
-         exc_ptr=>exc_AC4A
-      case('exc_IEEET5')
-         exc_ptr=>exc_IEEET5
-      case('exc_ST1A_IEEEST')
-         exc_ptr=>exc_ST1A_IEEEST
-      case('exc_ST1A_PSS4B')
-         exc_ptr=>exc_ST1A_PSS4B
-      case('exc_ST1A_PSS2B')
-         exc_ptr=>exc_ST1A_PSS2B
-      case('exc_EXPIC1_PSS2B')
-         exc_ptr=>exc_EXPIC1_PSS2B
-      case('exc_AC1A_MAXEX2')
-         exc_ptr=>exc_AC1A_MAXEX2
-      case('exc_AC1A_RETRO')
-         exc_ptr=>exc_AC1A_RETRO
-      case('exc_AC1A_RETRO_PSS4B')
-         exc_ptr=>exc_AC1A_RETRO_PSS4B
-      case('exc_AC8B')
-         exc_ptr=>exc_AC8B
-      case('exc_AC8B_PSS3B_lim')
-         exc_ptr=>exc_AC8B_PSS3B_lim
       case('exc_DC3A')
          exc_ptr=>exc_DC3A
-      case('exc_EXPIC1')
-         exc_ptr=>exc_EXPIC1
-      case('exc_EXPIC1_PSS2B_MAXEX2')
-         exc_ptr=>exc_EXPIC1_PSS2B_MAXEX2
-      case('exc_SEXS_STAB3_lim')
-         exc_ptr=>exc_SEXS_STAB3_lim
-      case('exc_ST1A_IEEEST_MAXEX2')
-         exc_ptr=>exc_ST1A_IEEEST_MAXEX2
-      case('exc_ST1A_lim')
-         exc_ptr=>exc_ST1A_lim
-      case('exc_ST1A_PSS2B_MAXEX2')
-         exc_ptr=>exc_ST1A_PSS2B_MAXEX2
-      case('exc_ST1A_PSS3B')
-         exc_ptr=>exc_ST1A_PSS3B
-      case('exc_ST1A_PSS4B_MAXEX2')
-         exc_ptr=>exc_ST1A_PSS4B_MAXEX2
-      case('exc_ST2A')
-         exc_ptr=>exc_ST2A
+
+      case('exc_ST1C')
+         exc_ptr=>exc_ST1C
+      case('exc_AC1C')
+         exc_ptr=>exc_AC1C
+      case('exc_AC4C')
+         exc_ptr=>exc_AC4C
+      case('exc_AC8C')
+         exc_ptr=>exc_AC8C
+      case('exc_ST2C')
+         exc_ptr=>exc_ST2C
+      case('exc_DC1C')
+         exc_ptr=>exc_DC1C
+      case('exc_DC2C')
+         exc_ptr=>exc_DC2C
+      case('exc_DC4C')
+         exc_ptr=>exc_DC4C
+      case('exc_AC2C')
+         exc_ptr=>exc_AC2C
+      case('exc_AC3C')
+         exc_ptr=>exc_AC3C
+      case('exc_AC5C')
+         exc_ptr=>exc_AC5C
+      case('exc_AC6C')
+         exc_ptr=>exc_AC6C
+      case('exc_AC7C')
+         exc_ptr=>exc_AC7C
+      case('exc_AC9C')
+         exc_ptr=>exc_AC9C
+      case('exc_AC10C')
+         exc_ptr=>exc_AC10C
+      case('exc_AC11C')
+         exc_ptr=>exc_AC11C
+      case('exc_ST3C')
+         exc_ptr=>exc_ST3C
+      case('exc_ST4C')
+         exc_ptr=>exc_ST4C
+      case('exc_ST5C')
+         exc_ptr=>exc_ST5C
+      case('exc_ST6C')
+         exc_ptr=>exc_ST6C
+      case('exc_ST7C')
+         exc_ptr=>exc_ST7C
+      case('exc_ST8C')
+         exc_ptr=>exc_ST8C
+      case('exc_ST9C')
+         exc_ptr=>exc_ST9C
+      case('exc_ST10C')
+         exc_ptr=>exc_ST10C
 
       ! Models compiled from custom_models/ in this repository. Add your own
       ! below; the name is what a .dat file's EXC record refers to, with or
       ! without the "exc_" prefix.
-      case('exc_ENTSOE_lim')
-         exc_ptr=>exc_ENTSOE_lim
 
       !<<STEPSS-GUI:CASES>>
+      case default
    end select
 
 end subroutine assoc_exciter_ptr
@@ -130,6 +129,20 @@ subroutine assoc_excaux_ptr(slot,modelname,aux_ptr)
    character(len=20), intent(in):: modelname
    procedure(exciter), pointer, intent(inout) :: aux_ptr
    character(len=24):: fullname
+   external :: pss_PSS1A
+   external :: pss_PSS2C
+   external :: pss_PSS3C
+   external :: pss_PSS4C
+   external :: pss_PSS5C
+   external :: pss_PSS6C
+   external :: pss_PSS7C
+   external :: oel_OEL2C
+   external :: oel_OEL3C
+   external :: oel_OEL4C
+   external :: scl_SCL1C
+   external :: scl_SCL2C
+   external :: uel_UEL1
+   external :: uel_UEL2C
    ! Declare your own stabilizer and limiter models here, for example
    ! external :: pss_MYPSS
 
@@ -147,6 +160,34 @@ subroutine assoc_excaux_ptr(slot,modelname,aux_ptr)
    end select
 
    select case (fullname)
+      case('pss_PSS1A')
+         aux_ptr=>pss_PSS1A
+      case('pss_PSS2C')
+         aux_ptr=>pss_PSS2C
+      case('pss_PSS3C')
+         aux_ptr=>pss_PSS3C
+      case('pss_PSS4C')
+         aux_ptr=>pss_PSS4C
+      case('pss_PSS5C')
+         aux_ptr=>pss_PSS5C
+      case('pss_PSS6C')
+         aux_ptr=>pss_PSS6C
+      case('pss_PSS7C')
+         aux_ptr=>pss_PSS7C
+      case('oel_OEL2C')
+         aux_ptr=>oel_OEL2C
+      case('oel_OEL3C')
+         aux_ptr=>oel_OEL3C
+      case('oel_OEL4C')
+         aux_ptr=>oel_OEL4C
+      case('scl_SCL1C')
+         aux_ptr=>scl_SCL1C
+      case('scl_SCL2C')
+         aux_ptr=>scl_SCL2C
+      case('uel_UEL1')
+         aux_ptr=>uel_UEL1
+      case('uel_UEL2C')
+         aux_ptr=>uel_UEL2C
       ! case('pss_MYPSS')
       !    aux_ptr=>pss_MYPSS
       case default

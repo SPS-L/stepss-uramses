@@ -273,7 +273,6 @@ clean:
 # linking. Compiling a local copy would collide with the archive's.
 
 # usr_*_models files depend on their respective model files
-$(OBJ_DIR)/usr_exc_models.o: $(OBJ_DIR)/exc_ENTSOE_lim.o
 $(OBJ_DIR)/usr_inj_models.o: $(OBJ_DIR)/inj_AIR_COND1_mod.o
 
 # c_interface depends on usr_*_models
