@@ -150,6 +150,10 @@ Notes when editing:
   From RAMSES 4.00 the kit has no ST1A, AC1A, SEXS, kundur or ENTSOE_simp
   exciter and no THERMAL_GENERIC1 or HYDRO_GENERIC1 governor; a router naming
   one fails to link against that kit.
+- The two commented lines `! external :: pss_MYPSS` and `! case('pss_MYPSS')` in
+  `assoc_excaux_ptr` are a contract with stepss-java-ui: its Compile button
+  inserts stabilizer and limiter models before them, and its kit check refuses
+  a URAMSES archive without them. Keep both lines exactly as written.
 - These routers carry a deliberately narrower model list than the RAMSES
   originals. Re-copying those files wholesale reintroduces entries that were
   removed on purpose; diff before replacing.
