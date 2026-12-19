@@ -302,9 +302,9 @@ jobs:
       release_published: ${{ steps.publish.outputs.published }}
     steps:
       # Pinned to the exact commit being published, not the frozen
-      # dispatch-time github.sha -- fix #3 made fetch resolve master at run
-      # time, so a queued or re-run job can now legitimately see a different
-      # master than the one it built from. render_release_notes.sh must run
+      # dispatch-time github.sha -- fetch resolves master at run time, so a
+      # queued or re-run job can legitimately see a different master than the
+      # one it built from. render_release_notes.sh must run
       # from the tree that was actually built, not whatever tools/ happens
       # to look like on master right now. fetch-depth: 0 is kept so
       # `git fetch origin master` and the HEAD_SHA object are both available
@@ -363,8 +363,8 @@ jobs:
           [ -n "$TITLE" ] || TITLE="URAMSES $TAG"
           # --target creates the tag from HEAD_SHA as part of publishing the
           # release, instead of a separate `git tag` + `git push` beforehand.
-          # That collapses what used to be two points of no return (a tag
-          # pushed, then a release call that might fail) into one: either
+          # That makes one point of no return rather than two (a tag pushed,
+          # then a release call that might fail): either
           # this single call succeeds and both the tag and the release exist,
           # or it fails and neither does, leaving a clean retry with no
           # "tag already exists" deadlock.
