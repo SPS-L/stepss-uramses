@@ -25,10 +25,10 @@ done
 # One aligned key/value pair out of a BUILDINFO.txt.
 bi() { sed -n "s/^$2[[:space:]]\{1,\}//p" "$1" | head -n1; }
 
-# `consume_with` is stamped into the kit by stepss-ramses CI, which now writes
-# the qualified `build/Makefile.<plat>` and needs no help here. Kits stamped
-# before that change carry a bare `Makefile.<plat>`, so prefix those rather
-# than publish a path that no longer resolves. Qualified values pass through
+# `consume_with` is stamped into the kit by stepss-ramses CI, which writes
+# the qualified `build/Makefile.<plat>` and needs no help here. Older kits
+# carry a bare `Makefile.<plat>`, so prefix those rather than publish a path
+# that does not resolve. Qualified values pass through
 # untouched; both directions are pinned in test_render_release_notes.sh.
 row() {   # row <buildinfo-file>
     consume="$(bi "$1" consume_with)"

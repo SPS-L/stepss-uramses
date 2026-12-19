@@ -9,10 +9,10 @@
 # <mod-dir> (so a kit for one platform cannot be installed as another's).
 # Only then does it empty <mod-dir> and unpack into it.
 #
-# Emptying first is the point: it evicts modules a RAMSES release has dropped.
-# sparse_matrix_mod.mod became sparse_matrix_optimized_mod.mod between v3.40
-# and v3.50, and unpacking over the top would have left the stale file behind
-# for the next build to find.
+# Emptying first is the point: it evicts modules a RAMSES release has dropped
+# or renamed (sparse_matrix_mod.mod is sparse_matrix_optimized_mod.mod in
+# current kits), which unpacking over the top would leave behind for the next
+# build to find.
 #
 # Validation happens entirely in a staging directory, so a failure of any kind
 # leaves <mod-dir> untouched.
