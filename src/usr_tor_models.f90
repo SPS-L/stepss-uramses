@@ -68,14 +68,6 @@ subroutine assoc_torque_ptr(modelname,tor_ptr)
          tor_ptr=>tor_HGOV_PID_KAPLAN
    case('tor_DEGOV1')
          tor_ptr=>tor_DEGOV1
-   !case('tor_HQRVM')
-   !      tor_ptr=>tor_HQRVM
-   !case('tor_HQRVN')
-   !      tor_ptr=>tor_HQRVN
-   !case('tor_HQRVC')
-   !      tor_ptr=>tor_HQRVC
-   !case('tor_HQRVW')
-   !      tor_ptr=>tor_HQRVW
 
 
    !<<STEPSS-GUI:CASES>>
