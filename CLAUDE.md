@@ -152,9 +152,8 @@ Notes when editing:
 - Match the **prefixed** name: the routers normalise a model name by
   prepending `exc_`/`inj_`/`tor_`/`twop_`/`dctl_` when absent, then select on
   that, so the label is `case('inj_vfd_load')`.
-- Register models from `custom_models/` alongside the pre-compiled ones, as
-  `inj_AIR_COND1_mod` is in `usr_inj_models.f90`. Do not register a model the kit
-  already exports, or the link fails on a duplicate symbol.
+- Register models from `custom_models/` alongside the pre-compiled ones; see
+  "Adding a New Model" for a model the kit already exports.
 - `assoc_excaux_ptr`, the second routine of `usr_exc_models.f90`, resolves the
   stabilizer and limiter slots and shadows its library copy the same way, so
   it must list every `pss_`, `oel_`, `uel_` and `scl_` model the kit exports.
@@ -226,7 +225,6 @@ Do not copy a model that the linked RAMSES library already exports: defining a s
 - Free-form Fortran 90/95, compiled with `-ffree-line-length-none`
 - Double precision throughout
 - OpenMP enabled (`-fopenmp`)
-- `FUNCTIONS_IN_MODELS.f90` must compile before any model that `use`s it (enforced in Makefile)
 
 ## No Test Suite
 

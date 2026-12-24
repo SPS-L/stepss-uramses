@@ -11,7 +11,7 @@ URAMSES lets you compile your own Fortran device models and link them against a 
 - **Automatic model discovery in every Makefile build**: Linux, macOS, and Windows/MinGW pick up any `.f90` file placed in `custom_models/` via wildcard; no Makefile edits needed. Only the Intel Visual Studio route needs files added by hand
 - **Four build routes**: gfortran Makefiles for Linux, macOS, and Windows/MinGW; or Visual Studio with Intel oneAPI Fortran (Windows)
 - **Dual outputs**: a shared library for stepss/STEPSS integration and a standalone `dynsim` executable
-- **Example models included**: an ENTSO-E exciter and an air-conditioning load model with parameter files in `custom_models/`
+- **Example source file**: `custom_models/inj_AIR_COND1_mod.f90` (not a complete model)
 
 ## Installation
 
@@ -159,7 +159,8 @@ URAMSES/
 │   ├── exc_*.f90               # Exciter models
 │   ├── inj_*.f90               # Injector models
 │   ├── tor_*.f90               # Torque models
-│   └── *.txt                   # Model parameter files
+│   ├── twop_*.f90              # Two-port models
+│   └── dctl_*.f90              # Discrete control models
 ├── modules_l/                  # Pre-compiled kit (Linux/gfortran)
 │   ├── *.mod                   # Module interface files
 │   └── libramses.a             # Pre-compiled RAMSES library
@@ -414,9 +415,6 @@ prefix to the name when it is absent and then selects on the prefixed string,
 so `case('MYMODEL')` compiles but never matches. Your `.dat` file may write
 the name either way.
 
-`inj_AIR_COND1_mod` in `src/usr_inj_models.f90` is a worked example: it is a
-model from `custom_models/`, registered next to the pre-compiled ones.
-
 A stabilizer or limiter model goes in `assoc_excaux_ptr`, the second routine
 of `src/usr_exc_models.f90`. Its subroutine name carries the slot as a prefix
 (`pss_`, `oel_`, `uel_` or `scl_`), and a `SYNC_MACH` record reaches it with
@@ -513,8 +511,7 @@ dynsim.exe
 
 ## Examples
 
-The `custom_models/` directory contains example models:
-- `inj_AIR_COND1_mod.f90`: Air conditioning load model
+`custom_models/inj_AIR_COND1_mod.f90` is the one example source file: its function `INI_AIR_COND1` computes the initial values of an induction machine for an air-conditioning load. It has no model subroutine, so a data file cannot use it as a model.
 
 Models already provided by the pre-compiled RAMSES library must not be
 duplicated here: defining a subroutine that the library also exports produces
