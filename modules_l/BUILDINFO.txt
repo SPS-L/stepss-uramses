@@ -1,7 +1,7 @@
 kit_dir          modules_l
-ramses_tag       v4.02
-ramses_commit    0e0b81b09191acd2c10bc2e4d69449d0a461d0ae
-built_utc        2026-12-23T21:34:51Z
+ramses_tag       v4.03
+ramses_commit    2d19fb82af5cedd70ac04554aa8dfe961a5c9107
+built_utc        2026-12-24T10:52:40Z
 runner_image     ubuntu-24.04
 compiler         GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 target           x86_64-linux-gnu
@@ -9,5 +9,5 @@ mod_abi_version  15
 fflags           -O2 -cpp -fopenmp -fimplicit-none -ffree-line-length-none -ffree-form -W -g -fPIC -DDLL
 ldflags          -fopenmp
 blas             OpenBLAS 0.3.26+ds-1ubuntu0.1
-runtime_floor    ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39
+runtime_floor    ldd (Ubuntu GLIBC 2.39-0ubuntu8.14) 2.39
 consume_with     build/Makefile.linux
