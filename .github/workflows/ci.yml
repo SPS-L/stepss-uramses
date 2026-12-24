@@ -1,0 +1,90 @@
+name: ci
+
+# Builds the shared library and the executable against the committed kits on
+# every gfortran route. The library link runs tools/check_c_api.sh, and the
+# Nordic gate runs the executable.
+on:
+  push:
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # The images are those of the build jobs in sync-ramses-release.yml: a
+    # .mod file is readable only by the gfortran generation that wrote it.
+    # Change them together.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            makefile: build/Makefile.linux
+            dynsim: Release_l/dynsim
+            shell: bash
+          - os: macos-15  # Apple Silicon (arm64), matching the RAMSES kit
+            makefile: build/Makefile.macos
+            dynsim: Release_m/dynsim
+            shell: bash
+          - os: windows-latest
+            makefile: build/Makefile.windows
+            dynsim: Release_wg/dynsim.exe
+            shell: msys2 {0}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran libopenblas-dev python3-numpy
+
+      # numpy is for the Nordic gate's trajectory comparator.
+      - uses: actions/setup-python@v7
+        if: runner.os == 'macOS'
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          brew install gcc openblas
+          python -m pip install numpy
+          # Runner images ship only versioned gfortran-NN binaries; the
+          # Makefile expects plain `gfortran`.
+          if ! command -v gfortran >/dev/null 2>&1; then
+            latest="$(/bin/ls "$(brew --prefix)"/bin/gfortran-* 2>/dev/null | sort -V | tail -n1)"
+            [ -n "$latest" ] || { echo "FAIL: no gfortran found"; exit 1; }
+            sudo mkdir -p /usr/local/bin
+            sudo ln -sf "$latest" /usr/local/bin/gfortran
+          fi
+          gfortran --version | head -n1
+
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: MINGW64
+          update: false
+          install: >-
+            make
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-gcc-fortran
+            mingw-w64-x86_64-openblas
+            mingw-w64-x86_64-pkgconf
+            mingw-w64-x86_64-python-numpy
+
+      - name: Test the C interface check
+        run: bash tools/test_check_c_api.sh
+
+      - name: Build
+        run: make -f ${{ matrix.makefile }} clean all
+
+      - name: Nordic regression gate
+        run: bash tools/nordic_gate.sh ${{ matrix.dynsim }} . tests/baselines/nordic_baseline.npz

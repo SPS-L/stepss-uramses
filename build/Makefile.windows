@@ -43,17 +43,20 @@ TARGET_EXE = dynsim.exe
 # -O2: Optimization level 2
 # -cpp: Enable C preprocessor
 # -fopenmp: Enable OpenMP support
-# -DDLL: Define DLL preprocessor macro (enables the DLLEXPORT attributes)
 # -ffree-line-length-none: No line length limit for free-form Fortran
 # -ffree-form: Use free-form source layout
 # Note: -fPIC is deliberately absent. Windows PE code is position independent
 # by construction and gfortran warns that the flag is ignored for this target.
-FFLAGS = -O2 -cpp -fopenmp -DDLL \
+FFLAGS = -O2 -cpp -fopenmp \
          -ffree-line-length-none -ffree-form \
          -I$(MOD_DIR)
 
 # Linker flags for shared library
-LDFLAGS_DLL = -shared -fopenmp
+# -u: the C interface and the engine come from libramses.lib, and a static archive
+# gives only the members that resolve an undefined symbol. Forcing one symbol of
+# its c_interface.o pulls that member in, and c_interface.o itself references
+# `ramses`.
+LDFLAGS_DLL = -shared -fopenmp -Wl,-u,get_named_obs
 
 # Linker flags for executable
 LDFLAGS_EXE = -fopenmp
@@ -202,6 +205,7 @@ $(OUT_DIR)/$(TARGET_DLL): $(OBJS) | $(OUT_DIR)
 	@echo ""
 	@echo "Linking $(TARGET_DLL)..."
 	$(FC) $(LDFLAGS_DLL) -o $@ $(OBJS) $(LIBS)
+	@bash tools/check_c_api.sh $@ $(RAMSES_LIB) "$(FC)" || { $(RM) $@; exit 1; }
 	@echo ""
 	@echo "Shared library built: $@"
 
@@ -243,8 +247,6 @@ clean:
 # usr_*_models files depend on their respective model files
 $(OBJ_DIR)/usr_inj_models.o: $(OBJ_DIR)/inj_AIR_COND1_mod.o
 
-# c_interface depends on usr_*_models
-$(OBJ_DIR)/c_interface.o: $(OBJ_DIR)/usr_exc_models.o $(OBJ_DIR)/usr_inj_models.o $(OBJ_DIR)/usr_tor_models.o $(OBJ_DIR)/usr_twop_models.o $(OBJ_DIR)/usr_dctl_models.o
-
-# main.o depends on c_interface (for executable)
-$(OBJ_DIR)/main.o: $(OBJ_DIR)/c_interface.o
+# The objects are compiled against the .mod files of the kit with the flags of this
+# Makefile, so a change in either recompiles them and relinks both targets.
+$(OBJS_EXE): $(RAMSES_LIB) $(firstword $(MAKEFILE_LIST))

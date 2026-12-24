@@ -149,7 +149,6 @@ kit and the output directory it builds into always share a suffix.
 ```
 URAMSES/
 ├── src/                        # Framework sources (all platforms)
-│   ├── c_interface.f90         # C interface for Python integration
 │   ├── main.f90                # Main entry point (executable only)
 │   ├── usr_exc_models.f90      # Exciter model associations
 │   ├── usr_inj_models.f90      # Injector model associations
@@ -195,6 +194,10 @@ The Makefiles live in `build/` but are always run from the repository root, so
 
 ## Building
 
+The C interface that stepss calls is part of the pre-compiled RAMSES library, so there is no source file for it in `src/`. After linking the shared library, each Makefile runs `tools/check_c_api.sh`, which loads the library and looks up every C interface entry of the kit. If an entry is missing or the library does not load, the build stops and the library is removed. The check needs bash, `nm` and a gfortran that can compile a small C program.
+
+The Intel route has no such check and is untested. The library in `modules_wi/` holds an older C interface: it has no `run_ssa`, `get_state_matrix` or `get_state_matrix_size`, and it returns line powers in per unit instead of MW and Mvar, because the kit predates RAMSES 4.02.
+
 ### Building on Linux
 
 #### Build Process
@@ -203,7 +206,8 @@ The Makefiles live in `build/` but are always run from the repository root, so
 2. **Auto-detect sources**: Automatically finds all `.f90` files in `src/` and `custom_models/` directories
 3. **Compile sources**: Compiles all detected source files
 4. **Link**: Links against pre-compiled `libramses.a` from `modules_l/` and OpenBLAS
-5. **Output**: Creates `ramses.so` and `dynsim` in `Release_l/`
+5. **Check**: Verifies that `ramses.so` exports the whole C interface of the kit, and removes it if it does not
+6. **Output**: Creates `ramses.so` and `dynsim` in `Release_l/`
 
 **Note**: The Makefile uses `wildcard` to automatically detect all `.f90` files in `custom_models/`. You don't need to manually add new model files to the Makefile - just place them in `custom_models/` and rebuild.
 

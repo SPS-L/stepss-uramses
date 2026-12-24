@@ -117,9 +117,20 @@ them after any change:
 
 ```sh
 bash tools/test_check_kit.sh
+bash tools/test_check_c_api.sh
 bash tools/test_refresh_kit.sh
 bash tools/test_render_release_notes.sh
 ```
+
+## The C interface comes from the kit
+
+`libramses.a` holds the C interface (`c_interface.o`) and `modules_<plat>/c_interface_mod.mod` is its module, which `src/main.f90` uses. Do not add a copy to `src/`: a listed object shadows the archive member, and every entry the copy lacks is then missing from the library without a link error.
+
+A static archive gives only the members that resolve an undefined symbol, and nothing in `src/` references the C interface when the shared library is linked. Each Makefile therefore forces one of its symbols with `-Wl,-u,get_named_obs` (`_get_named_obs` on macOS). That pulls in `c_interface.o`, which itself references `ramses` and so brings the engine.
+
+After that link each Makefile runs `tools/check_c_api.sh`. It reads the entry list from the kit archive, loads the library at run time, looks up every entry and calls `get_huge_double`. If the check fails, the Makefile removes the library and stops. The check belongs to the shared library rule only: `check-deps` and `exe` must work without a built library.
+
+The Intel project forces the member with `/INCLUDE:`, has no check and is untested. README.md, Building, lists what its older kit lacks.
 
 ## The model routers come from RAMSES
 
@@ -175,17 +186,19 @@ make -f build/Makefile.linux all
 bash tools/nordic_gate.sh Release_l/dynsim . tests/baselines/nordic_baseline.npz
 ```
 
+`.github/workflows/ci.yml` runs the `check_c_api.sh` test, the build and this gate on the three gfortran platforms at every push.
+
 ## Architecture
 
 **Build dependency chain:**
 ```
-main.f90 → c_interface.f90 → usr_*_models.f90 → custom_models/*.f90 + FUNCTIONS_IN_MODELS.f90
-                                                        ↓
-                                                 libramses.a (pre-compiled)
+main.f90 (executable only) → libramses.a (pre-compiled: C interface, engine, models, FUNCTIONS_IN_MODELS)
+                                  ↓ ↑
+                             usr_*_models.f90 → custom_models/*.f90
 ```
 
 **Key directories:**
-- `src/`: framework code (C interface, model routers, main entry point)
+- `src/`: framework code (model routers, main entry point)
 - `custom_models/`: user model implementations (auto-discovered by every Makefile build)
 - `examples/Nordic/`, `tests/baselines/`: the regression case and baseline behind `tools/nordic_gate.sh`
 - `build/`: the three Makefiles, plus `build/msvs/` for the Visual Studio route
@@ -212,7 +225,6 @@ Do not copy a model that the linked RAMSES library already exports: defining a s
 
 - Free-form Fortran 90/95, compiled with `-ffree-line-length-none`
 - Double precision throughout
-- `#ifdef DLL` preprocessor guards for Windows DLL exports (`!DEC$ ATTRIBUTES DLLEXPORT`)
 - OpenMP enabled (`-fopenmp`)
 - `FUNCTIONS_IN_MODELS.f90` must compile before any model that `use`s it (enforced in Makefile)
 
