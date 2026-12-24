@@ -13,7 +13,7 @@ Copyright 2026 Petros Aristidou. The Apache License 2.0 covers the work
 authored in this repository:
 
   - ``src/``: framework sources (C interface, model routers, entry point)
-  - ``custom_models/``: the example user models shipped here
+  - ``custom_models/``: the folder for user models
   - ``build/``: build files for every supported route, including ``build/msvs/``
   - ``tools/``, ``.github/``: helper scripts and CI
   - ``examples/Nordic/``: the Nordic regression case, itself under the Apache

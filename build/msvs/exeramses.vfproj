@@ -52,7 +52,6 @@
 	</Configurations>
 	<Files>
 		<Filter Name="custom_models">
-			<File RelativePath="..\..\custom_models\inj_AIR_COND1_mod.f90"/>
 		</Filter>
 		<Filter Name="Source Files">
 			<File RelativePath="..\..\src\main.f90">

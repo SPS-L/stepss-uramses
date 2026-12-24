@@ -8,7 +8,7 @@
 # simulator linked against a pre-compiled kit plus this repository's model
 # routers, so it proves a refreshed kit still reproduces RAMSES trajectory
 # for trajectory rather than merely linking. The baseline is RAMSES' own:
-# the Nordic case does not exercise the example models in custom_models/, so
+# the Nordic case does not exercise any model in custom_models/, so
 # a correct dynsim must match it exactly.
 #
 # Keep in step with stepss-ramses/tools/nordic_gate.sh; the two are meant to

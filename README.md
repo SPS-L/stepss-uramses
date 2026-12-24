@@ -11,7 +11,6 @@ URAMSES lets you compile your own Fortran device models and link them against a 
 - **Automatic model discovery in every Makefile build**: Linux, macOS, and Windows/MinGW pick up any `.f90` file placed in `custom_models/` via wildcard; no Makefile edits needed. Only the Intel Visual Studio route needs files added by hand
 - **Four build routes**: gfortran Makefiles for Linux, macOS, and Windows/MinGW; or Visual Studio with Intel oneAPI Fortran (Windows)
 - **Dual outputs**: a shared library for stepss/STEPSS integration and a standalone `dynsim` executable
-- **Example source file**: `custom_models/inj_AIR_COND1_mod.f90` (not a complete model)
 
 ## Installation
 
@@ -509,12 +508,10 @@ cd Release_wi
 dynsim.exe
 ```
 
-## Examples
-
-`custom_models/inj_AIR_COND1_mod.f90` is the one example source file: its function `INI_AIR_COND1` computes the initial values of an induction machine for an air-conditioning load. It has no model subroutine, so a data file cannot use it as a model.
+## Models Already in the Library
 
 Models already provided by the pre-compiled RAMSES library must not be
-duplicated here: defining a subroutine that the library also exports produces
+duplicated in `custom_models/`: defining a subroutine that the library also exports produces
 a duplicate-symbol link error. Register those by name in the `src/usr_*_models.f90`
 routers instead, as `VFAULT` is in `src/usr_inj_models.f90`.
 

@@ -5,7 +5,7 @@ a `dynsim` built here still reproduces RAMSES trajectory for trajectory.
 
 These files are a copy of the same case in `stepss-ramses`, which is where the
 baseline in `tests/baselines/nordic_baseline.npz` was generated. The case does
-not exercise the example models in `custom_models/`, so a correct `dynsim` must
+not exercise any model in `custom_models/`, so a correct `dynsim` must
 match that baseline exactly; any difference means the module kit, the model
 routers or the build changed the simulator's behaviour.
 

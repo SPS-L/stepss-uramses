@@ -216,9 +216,6 @@ clean:
 # $(MOD_DIR)/functions_in_models.mod for compiling and inside libramses.a for
 # linking. Compiling a local copy would collide with the archive's.
 
-# usr_*_models files depend on their respective model files
-$(OBJ_DIR)/usr_inj_models.o: $(OBJ_DIR)/inj_AIR_COND1_mod.o
-
 # The objects are compiled against the .mod files of the kit with the flags of this
 # Makefile, so a change in either recompiles them and relinks both targets.
 $(OBJS_EXE): $(MOD_DIR)/libramses.a $(firstword $(MAKEFILE_LIST))
