@@ -70,21 +70,24 @@ jobs:
       - uses: msys2/setup-msys2@v2
         if: runner.os == 'Windows'
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: false
           install: >-
             make
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-gcc-fortran
-            mingw-w64-x86_64-openblas
-            mingw-w64-x86_64-pkgconf
-            mingw-w64-x86_64-python-numpy
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-openblas
+            mingw-w64-ucrt-x86_64-python-numpy
 
       - name: Test the C interface check
         run: bash tools/test_check_c_api.sh
 
       - name: Build
         run: make -f ${{ matrix.makefile }} clean all
+
+      - name: Import portability gate
+        if: runner.os == 'Windows'
+        run: bash tools/check_exe_imports.sh Release_wg/dynsim.exe
 
       - name: Nordic regression gate
         run: bash tools/nordic_gate.sh ${{ matrix.dynsim }} . tests/baselines/nordic_baseline.npz

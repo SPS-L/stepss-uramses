@@ -4,7 +4,7 @@
 # unaffected and still uses Visual Studio with build/msvs/URAMSES.sln.
 # For Linux use build/Makefile.linux; for macOS use build/Makefile.macos.
 #
-# Run this from an "MSYS2 MinGW 64-bit" shell, not the plain MSYS shell:
+# Run this from an "MSYS2 UCRT64" shell, not the plain MSYS shell:
 # the plain MSYS shell targets the Cygwin-like runtime and produces a DLL
 # that Python cannot load.
 #
@@ -59,7 +59,10 @@ FFLAGS = -O2 -cpp -fopenmp \
 LDFLAGS_DLL = -shared -fopenmp -Wl,-u,get_named_obs
 
 # Linker flags for executable
-LDFLAGS_EXE = -fopenmp
+# -static: dynsim.exe is started by the desktop interface, from the command prompt and
+# on other machines, where the MSYS2 bin directory holding libgfortran-5.dll and
+# libopenblas.dll is not on PATH and Windows refuses to start it without them.
+LDFLAGS_EXE = -fopenmp -static
 
 # Libraries
 # The Windows gfortran kit ships the RAMSES archive as libramses.lib rather
@@ -92,8 +95,8 @@ OBJS_EXE = $(OBJS) $(OBJ_DIR)/main.o
 # Check for Windows
 # ============================================================================
 
-# Detected platform. MSYS2 sets OS=Windows_NT; uname reports MINGW64_NT-* in a
-# MinGW shell and MSYS_NT-* in the plain MSYS shell. UNAME_S is a plain
+# Detected platform. MSYS2 sets OS=Windows_NT; uname reports MINGW64_NT-* in the
+# UCRT64 shell and MSYS_NT-* in the plain MSYS shell. UNAME_S is a plain
 # variable so a dry run can be checked from another host, e.g.
 # "make -f build/Makefile.windows UNAME_S=MINGW64_NT-10.0 -n".
 UNAME_S := $(shell uname -s 2>/dev/null)
@@ -105,9 +108,9 @@ ifneq ($(OS),Windows_NT)
 endif
 
 # The plain MSYS shell links against the msys-2.0 runtime, producing a DLL that
-# CPython cannot load. Require the MinGW 64-bit shell.
+# CPython cannot load. Require the UCRT64 shell.
 ifneq (,$(findstring MSYS_NT,$(UNAME_S)))
-    $(error Run this from the "MSYS2 MinGW 64-bit" shell, not the plain MSYS shell)
+    $(error Run this from the "MSYS2 UCRT64" shell, not the plain MSYS shell)
 endif
 
 # ============================================================================
@@ -144,28 +147,30 @@ help:
 	@echo "  $(OUT_DIR)/$(TARGET_DLL)   - Shared library for stepss"
 	@echo "  $(OUT_DIR)/$(TARGET_EXE)  - Standalone executable"
 	@echo ""
-	@echo "Run from the MSYS2 MinGW 64-bit shell. For the Intel oneAPI route,"
+	@echo "Run from the MSYS2 UCRT64 shell. For the Intel oneAPI route,"
 	@echo "use Visual Studio with build/msvs/URAMSES.sln instead."
 
-# Check dependencies
+# Check dependencies. The compiler is asked where the OpenBLAS archive is: it is the one
+# that has to find it when linking, and pkg-config is a package of its own in MSYS2.
 check-deps:
 	@echo "Checking dependencies..."
 	@echo ""
 	@echo "Checking for gfortran..."
 	@if ! command -v $(FC) > /dev/null 2>&1; then \
 		echo "ERROR: $(FC) not found. Install it from an MSYS2 shell:"; \
-		echo "  pacman -S mingw-w64-x86_64-gcc-fortran"; \
+		echo "  pacman -S mingw-w64-ucrt-x86_64-gcc-fortran"; \
 		exit 1; \
 	else \
 		echo "  Found: $$($(FC) --version | head -n1)"; \
 	fi
 	@echo ""
 	@echo "Checking for OpenBLAS..."
-	@if pkg-config --exists openblas > /dev/null 2>&1; then \
-		echo "  Found: OpenBLAS $$(pkg-config --modversion openblas)"; \
+	@lib="$$($(FC) -print-file-name=libopenblas.a)"; \
+	if [ -f "$$lib" ]; then \
+		echo "  Found: $$lib"; \
 	else \
 		echo "ERROR: OpenBLAS not found. Install it from an MSYS2 shell:"; \
-		echo "  pacman -S mingw-w64-x86_64-openblas"; \
+		echo "  pacman -S mingw-w64-ucrt-x86_64-openblas"; \
 		exit 1; \
 	fi
 	@echo ""

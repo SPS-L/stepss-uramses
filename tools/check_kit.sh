@@ -87,7 +87,7 @@ case "$PLATFORM" in
         ;;
     windows)
         echo "Update the MSYS2 toolchain from an MSYS2 shell:"
-        echo "  pacman -Syu mingw-w64-x86_64-gcc-fortran"
+        echo "  pacman -Syu mingw-w64-ucrt-x86_64-gcc-fortran"
         ;;
 esac
 exit 1

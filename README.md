@@ -53,10 +53,10 @@ If Homebrew installs a versioned binary only, pass it explicitly with
 Install [MSYS2](https://www.msys2.org/), then from an MSYS2 shell:
 
 ```bash
-pacman -S mingw-w64-x86_64-gcc-fortran mingw-w64-x86_64-openblas
+pacman -S make mingw-w64-ucrt-x86_64-gcc-fortran mingw-w64-ucrt-x86_64-openblas
 ```
 
-Build from the **"MSYS2 MinGW 64-bit"** shell, not the plain MSYS shell. The
+Build from the **"MSYS2 UCRT64"** shell, not the plain MSYS shell. The
 latter links against the `msys-2.0` runtime and produces a DLL that CPython
 cannot load. The Makefile refuses to run there.
 
@@ -99,7 +99,7 @@ make -f build/Makefile.macos BLAS=accelerate
 
 ### Windows (MinGW / gfortran)
 
-From the "MSYS2 MinGW 64-bit" shell:
+From the "MSYS2 UCRT64" shell:
 
 ```bash
 # Build everything (shared library + executable)
@@ -265,7 +265,7 @@ Release_m/dynsim      # Standalone executable
 
 `build/Makefile.windows` is the free-toolchain Windows route and is independent of the
 Intel Visual Studio projects. The two can coexist, writing to `Release_wg/`
-and `Release_wi/` respectively. Run it from the **"MSYS2 MinGW 64-bit"**
+and `Release_wi/` respectively. Run it from the **"MSYS2 UCRT64"**
 shell; the plain MSYS shell is rejected because it produces a DLL linked to the
 `msys-2.0` runtime that CPython cannot load.
 
@@ -290,8 +290,9 @@ Release_wg/dynsim.exe   # Standalone executable
 ```
 
 The resulting DLL depends on the MSYS2 runtime DLLs (`libgfortran`, `libgcc_s`,
-`libgomp`, `libopenblas`). Keep the MinGW `bin` directory on `PATH`, or copy
-those DLLs next to `ramses.dll`, when loading it from Python.
+`libgomp`, `libopenblas`). Keep `C:\msys64\ucrt64\bin` on `PATH`, or copy
+those DLLs next to `ramses.dll`, when loading it from Python. `dynsim.exe` is
+linked statically and needs none of them.
 
 ### Building on Windows (Intel oneAPI)
 
@@ -568,14 +569,14 @@ routers instead, as `VFAULT` is in `src/usr_inj_models.f90`.
 ### Windows Issues (MinGW / gfortran)
 
 1. **Makefile refuses to run in the MSYS shell**
-   - Use the "MSYS2 MinGW 64-bit" shell. The plain MSYS shell links against the
+   - Use the "MSYS2 UCRT64" shell. The plain MSYS shell links against the
      `msys-2.0` runtime and produces a DLL that CPython cannot load
 
 2. **`Cannot read module file ... created by a different version of GNU Fortran`**
    - The kit's exact ABI version is in `modules_wg/BUILDINFO.txt`; see
      ["Which compiler do I need?"](#which-compiler-do-i-need)
    - Run `make -f build/Makefile.windows check-deps` to see both versions side by side
-   - Update the toolchain: `pacman -Syu mingw-w64-x86_64-gcc-fortran`
+   - Update the toolchain: `pacman -Syu mingw-w64-ucrt-x86_64-gcc-fortran`
 
 3. **`cannot find -lramses`**
    - Expected: the kit ships `libramses.lib`, which MinGW's linker does not probe
@@ -584,7 +585,7 @@ routers instead, as `VFAULT` is in `src/usr_inj_models.f90`.
 
 4. **Python cannot load `ramses.dll`**
    - The DLL needs the MSYS2 runtime (`libgfortran`, `libgcc_s`, `libgomp`,
-     `libopenblas`). Add the MinGW `bin` directory to `PATH` or copy those DLLs
+     `libopenblas`). Add `C:\msys64\ucrt64\bin` to `PATH` or copy those DLLs
      alongside `ramses.dll`
 
 ### Windows Issues (Intel oneAPI)
@@ -601,7 +602,7 @@ routers instead, as `VFAULT` is in `src/usr_inj_models.f90`.
 - Test with simple models first before complex implementations
 - Inspect the shared library's dependencies: `ldd Release_l/ramses.so` on
   Linux, `otool -L Release_m/ramses.so` on macOS, `ldd Release_wg/ramses.dll`
-  from the MSYS2 MinGW 64-bit shell on Windows
+  from the MSYS2 UCRT64 shell on Windows
 
 ## Platform Comparison
 

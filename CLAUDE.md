@@ -57,6 +57,9 @@ Constraints worth knowing before editing these files:
   the kit and fails early on a mismatch.
 - The Windows gfortran kit ships `libramses.lib`, which MinGW's linker does not
   probe for `-lramses`, so `build/Makefile.windows` passes it by explicit path.
+- `build/Makefile.windows` links `dynsim.exe` with `-static`, because the desktop
+  interface starts it without the MSYS2 `bin` directory on `PATH`. In both
+  workflows `tools/check_exe_imports.sh` fails on an import outside Windows.
 - `FC` is assigned with `=` not `?=` in all three: make predefines `FC` as `f77`,
   which `?=` would leave in place. A command-line `FC=` still overrides.
 
