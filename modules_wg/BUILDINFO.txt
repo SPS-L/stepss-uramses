@@ -1,13 +1,13 @@
 kit_dir          modules_wg
-ramses_tag       v4.04
-ramses_commit    992fed2106653b55c9be565c94819bace134435e
-built_utc        2026-12-24T16:14:36Z
-runner_image     windows-latest (MSYS2 MINGW64)
+ramses_tag       v4.05
+ramses_commit    231e396d3ef77fbe8c8b53b59e31149e7b0d9ceb
+built_utc        2026-12-25T20:27:57Z
+runner_image     windows-latest (MSYS2 UCRT64)
 compiler         GNU Fortran (Rev7, Built by MSYS2 project) 16.2.0
 target           x86_64-w64-mingw32
 mod_abi_version  16
 fflags           -O2 -cpp -fopenmp -fimplicit-none -ffree-line-length-none -ffree-form -W -g -fPIC -DDLL
 ldflags          -fopenmp -static
-blas             mingw-w64-x86_64-openblas 0.3.34-1
+blas             mingw-w64-ucrt-x86_64-openblas 0.3.34-1
 runtime_floor    static - self-contained, no MSYS2 runtime required
 consume_with     build/Makefile.windows
