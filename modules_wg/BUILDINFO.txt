@@ -1,7 +1,7 @@
 kit_dir          modules_wg
-ramses_tag       v4.06
-ramses_commit    4b670c274f13af900aff990d818251535f3310b7
-built_utc        2026-12-27T07:26:02Z
+ramses_tag       v4.7
+ramses_commit    d8fdffcd7bb6b23e92cdb992a8a49d307619ce83
+built_utc        2026-12-27T09:18:37Z
 runner_image     windows-latest (MSYS2 UCRT64)
 compiler         GNU Fortran (Rev7, Built by MSYS2 project) 16.2.0
 target           x86_64-w64-mingw32
